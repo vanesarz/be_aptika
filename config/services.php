@@ -35,4 +35,7 @@ return [
         ],
     ],
 
+    'kuma_adapter' => [
+    'url' => env('KUMA_ADAPTER_URL', 'http://127.0.0.1:8001'),
+],
 ];

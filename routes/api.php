@@ -35,6 +35,21 @@ use App\Http\Controllers\Appman\TeamSupportFacilityController;
 
 use App\Http\Controllers\FormPerubahanITController;
 
+
+
+use App\Http\Controllers\Monitoring\MonitoringApplicationController;
+Route::post(
+    '/monitoring/applications/sync',
+    [MonitoringApplicationController::class, 'sync']
+);
+Route::prefix('monitoring/applications')->group(function () {
+    Route::get('/', [MonitoringApplicationController::class, 'index']);
+    Route::post('/', [MonitoringApplicationController::class, 'store']);
+    Route::get('/{id}', [MonitoringApplicationController::class, 'show']);
+    Route::put('/{id}', [MonitoringApplicationController::class, 'update']);
+    Route::delete('/{id}', [MonitoringApplicationController::class, 'destroy']);
+});
+
 // Jalur khusus mengambil data OPD untuk dropdown publik
 Route::get('/form-perubahan-it/opd', [FormPerubahanITController::class, 'getOpdList']);
 
@@ -241,4 +256,6 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
         Route::put('/team-support-facilities/{id}', [TeamSupportFacilityController::class, 'update']);
         Route::delete('/team-support-facilities/{id}', [TeamSupportFacilityController::class, 'destroy']);
     });
+
+    
 });
